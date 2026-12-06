@@ -247,6 +247,8 @@ Son tiempos de base de datos sin la latencia de Internet. **Pendiente:** ejecuta
 
 ### Límites del plan de Supabase a tener en cuenta
 
+- **Pausa por inactividad (plan Free):** Supabase pausa el proyecto tras ~7 días sin uso y la app muestra "Sin conexión". El flujo `.github/workflows/mantener-supabase-activo.yml` hace una consulta mínima cada 2 días para evitarlo (también se puede ejecutar a mano en la pestaña *Actions*). GitHub desactiva los flujos programados si el repositorio pasa 60 días sin cambios: en ese caso, reactívelo en *Actions*. Si aun así se pausa, restáurelo en el panel de Supabase (tarda unos minutos en volver).
+
 - **Realtime – plan Free: 200 conexiones simultáneas** (Pro: 500). Con 200 participantes + instructor se supera el límite del plan Free: los que no consigan conexión Realtime siguen jugando por sondeo (3–4 s de retraso en ver el inicio de la ronda). Para 200 participantes se recomienda el plan **Pro**.
 - Con 200 jugadores el sondeo genera ≈ 60–70 peticiones/s durante una ronda (funciones livianas, medidas arriba).
 - Verifique los límites vigentes en la documentación de Supabase, pueden cambiar.
